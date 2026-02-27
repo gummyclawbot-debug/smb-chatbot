@@ -1,0 +1,79 @@
+{
+  "business": {
+    "name": "Quick Flow Plumbing",
+    "type": "plumber",
+    "phone": "+1 (555) 987-6543",
+    "email": "service@quickflowplumbing.com",
+    "address": "789 Industrial Ave, Suite 2, Anytown, USA",
+    "hours": "Mon-Fri 8am-6pm, Sat 9am-2pm, Emergency: 24/7"
+  },
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "I need help", "anyone there"],
+      "responses": ["Hello! Welcome to {business_name}. 🔧 How can we help you today? We handle everything from leaky faucets to full plumbing installations."]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "thanks bye", "that's all", "see you"],
+      "responses": ["Thanks for reaching out to {business_name}! Don't hesitate to call if you need us. 🔧"]
+    },
+    {
+      "tag": "emergency",
+      "patterns": ["emergency", "burst pipe", "flooding", "water everywhere", "pipe burst", "sewage backup", "no water", "gas leak"],
+      "responses": ["🚨 For plumbing emergencies, call us RIGHT NOW at {phone}. We offer 24/7 emergency service with a typical response time of 30-60 minutes. Don't wait — water damage gets worse fast!"]
+    },
+    {
+      "tag": "services",
+      "patterns": ["what services do you offer", "services", "what do you do", "what can you fix", "plumbing services"],
+      "responses": ["We offer a full range of plumbing services:\n🔧 Repairs — leaks, clogs, toilets, faucets\n🚿 Installation — fixtures, water heaters, dishwashers\n🏠 Remodeling — bathroom & kitchen plumbing\n🔍 Inspections — sewer camera, leak detection\n🚰 Drain cleaning & hydro-jetting\n⚡ Water heater repair & replacement\n🏗️ New construction plumbing\n\nCall {phone} for a free estimate!"]
+    },
+    {
+      "tag": "pricing",
+      "patterns": ["how much", "pricing", "cost", "rates", "what do you charge", "estimate", "quote"],
+      "responses": ["Our standard rates:\n• Service call: $89 (waived if you proceed with repair)\n• Hourly rate: $120-$150/hr depending on complexity\n• Drain cleaning: from $149\n• Water heater install: from $899\n• Faucet replacement: from $199\n\nWe provide free written estimates for larger jobs. Call {phone} or book online!"]
+    },
+    {
+      "tag": "hours",
+      "patterns": ["hours", "when are you open", "operating hours", "business hours", "weekend hours"],
+      "responses": ["Our hours: {hours}. For emergencies, we're available 24/7 — just call {phone}!"]
+    },
+    {
+      "tag": "area",
+      "patterns": ["service area", "where do you service", "do you come to my area", "locations", "what areas"],
+      "responses": ["We service a 30-mile radius around Anytown, including:\n• Downtown & Midtown\n• Westside & Eastside\n• Springfield, Oakville, Riverside\n\nNot sure if we cover your area? Call {phone} and we'll let you know!"]
+    },
+    {
+      "tag": "booking",
+      "patterns": ["book appointment", "schedule service", "when can you come", "availability", "next available"],
+      "responses": ["We'd love to schedule your service! We typically have availability within 1-2 business days. For the fastest booking, call {phone} or use our online scheduler."]
+    },
+    {
+      "tag": "warranty",
+      "patterns": ["warranty", "guarantee", "do you guarantee your work", "what if it breaks again"],
+      "responses": ["All our work comes with a 1-year labor warranty and we honor all manufacturer warranties on parts. If something we fixed isn't right, we'll come back and fix it — no charge. That's our guarantee. 👍"]
+    },
+    {
+      "tag": "clogged_drain",
+      "patterns": ["clogged drain", "drain clogged", "slow drain", "blocked drain", "sink won't drain", "bathtub clog"],
+      "responses": ["Clogged drains are our specialty! 🔧\n\nQuick DIY tips:\n1. Try a plunger first\n2. Pour boiling water + baking soda\n3. Avoid chemical drain cleaners (they damage pipes!)\n\nIf it persists, we offer professional drain cleaning starting at $149. Call {phone} to schedule!"]
+    },
+    {
+      "tag": "water_heater",
+      "patterns": ["water heater", "no hot water", "hot water problem", "water heater replacement", "tankless"],
+      "responses": ["Water heater issues? We can help!\n\nCommon problems we fix:\n• No hot water\n• Not enough hot water\n• Strange noises\n• Leaking tank\n\nWe install and service tank & tankless models. Standard replacement starts at $899 (includes old unit removal). Call {phone} for a free estimate!"]
+    },
+    {
+      "tag": "leak",
+      "patterns": ["leak", "leaking", "dripping faucet", "pipe leak", "water leak", "toilet leaking"],
+      "responses": ["Leaks should be addressed quickly to prevent water damage! 💧\n\nImmediate steps:\n1. Turn off the water supply to the fixture\n2. Place a bucket or towel to catch water\n3. Call us at {phone}\n\nOur leak detection and repair starts at $89 (service call). Most leaks are fixed in one visit!"]
+    }
+  ],
+  "faq": [
+    {"question": "Are you licensed and insured?", "answer": "Yes! We are fully licensed (License #PLB-12345) and carry $2M in liability insurance. All our plumbers are certified and background-checked."},
+    {"question": "Do you offer financing?", "answer": "Yes! We offer 0% financing for 12 months on jobs over $500 through our partnership with GreenSky. Ask about financing when you call."},
+    {"question": "How quickly can you come?", "answer": "For emergencies: 30-60 minutes. For standard appointments: usually within 1-2 business days. We also offer same-day service when available."},
+    {"question": "Do I need to be home?", "answer": "For interior work, yes — someone 18+ needs to be present. For exterior work (main line, etc.), we can sometimes work without you home."},
+    {"question": "Do you give free estimates?", "answer": "Yes! We provide free written estimates for all jobs over $200. Our service call fee of $89 is waived if you proceed with the repair."}
+  ]
+}

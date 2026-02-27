@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Booking Slots — SMB Chatbot</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f3f4f6;color:#111827}
+        nav{background:#1e293b;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+        nav a{color:#94a3b8;text-decoration:none;margin-left:20px;font-size:14px}nav a:hover{color:#fff}
+        .container{max-width:900px;margin:24px auto;padding:0 16px}
+        .card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:20px}
+        h2{font-size:18px;margin-bottom:16px}
+        label{display:block;font-size:14px;font-weight:500;margin-bottom:6px;color:#374151}
+        input{padding:10px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;margin-bottom:12px;margin-right:12px}
+        .btn{padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}
+        .btn:hover{background:#1d4ed8}
+        .btn-sm{padding:6px 12px;font-size:12px}
+        .btn-danger{background:#dc2626}.btn-danger:hover{background:#b91c1c}
+        table{width:100%;border-collapse:collapse;font-size:14px}
+        th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e5e7eb}
+        th{background:#f9fafb;font-weight:600}
+        .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:500}
+        .badge-green{background:#d1fae5;color:#065f46}
+        .badge-red{background:#fce7f3;color:#9d174d}
+        .flash{padding:10px;border-radius:8px;margin-bottom:16px;font-size:14px}
+        .flash-success{background:#d1fae5;color:#065f46}
+    </style>
+</head>
+<body>
+<nav>
+    <strong>🤖 SMB Chatbot Admin</strong>
+    <div><a href="/admin">Dashboard</a><a href="/admin/faq">FAQs</a><a href="/admin/slots">Slots</a><a href="/admin/logout">Logout</a></div>
+</nav>
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}
+    {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endif %}{% endwith %}
+
+    <div class="card">
+        <h2>Add Slot</h2>
+        <form method="POST" style="display:flex;align-items:end;flex-wrap:wrap">
+            <div><label>Date</label><input type="date" name="date" required></div>
+            <div><label>Time</label><input type="time" name="time" required></div>
+            <button class="btn" type="submit">Add Slot</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>All Slots</h2>
+        <table>
+            <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Status</th><th>Customer</th><th></th></tr></thead>
+            <tbody>
+            {% for s in slots %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.date }}</td>
+                <td>{{ s.time }}</td>
+                <td>
+                    {% if s.available %}<span class="badge badge-green">Available</span>
+                    {% else %}<span class="badge badge-red">Booked</span>{% endif %}
+                </td>
+                <td>{{ s.booked_by.name if s.booked_by else '—' }}</td>
+                <td>
+                    {% if not s.available %}
+                    <form method="POST" action="/admin/slots/cancel/{{ s.id }}" style="display:inline">
+                        <button class="btn btn-sm btn-danger" type="submit">Cancel</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "business": {
+    "name": "Sunny Side Café",
+    "type": "cafe",
+    "phone": "+1 (555) 123-4567",
+    "email": "hello@sunnysidecafe.com",
+    "address": "42 Main Street, Anytown, USA",
+    "hours": "Mon-Fri 7am-6pm, Sat-Sun 8am-4pm"
+  },
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good afternoon", "howdy", "what's up"],
+      "responses": ["Welcome to {business_name}! ☕ How can I help you today?"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you", "thanks bye", "that's all"],
+      "responses": ["Thanks for visiting {business_name}! Have a great day! ☕"]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "appreciate it", "cheers"],
+      "responses": ["You're welcome! Let me know if there's anything else I can help with."]
+    },
+    {
+      "tag": "menu",
+      "patterns": ["what's on the menu", "menu", "what do you serve", "food options", "drinks", "what can I order"],
+      "responses": ["Our menu includes:\n☕ Coffee & Espresso (from $3.50)\n🍵 Tea & Matcha (from $3)\n🥐 Pastries & Croissants ($2.50-$5)\n🥪 Sandwiches & Wraps ($8-$12)\n🥗 Salads ($9-$13)\n🍰 Cakes & Desserts ($5-$8)\n\nWe also have daily specials! Ask about today's special."]
+    },
+    {
+      "tag": "coffee",
+      "patterns": ["coffee options", "what coffee do you have", "espresso", "latte", "cappuccino", "americano"],
+      "responses": ["Our coffee menu:\n• Espresso — $3.50\n• Americano — $4\n• Latte — $5\n• Cappuccino — $5\n• Flat White — $5\n• Cold Brew — $5\n• Mocha — $5.50\n\nAll available with oat, almond, or soy milk (+$0.75)."]
+    },
+    {
+      "tag": "hours",
+      "patterns": ["what are your hours", "when do you open", "when do you close", "opening hours", "are you open now"],
+      "responses": ["Our hours: {hours}. We look forward to seeing you!"]
+    },
+    {
+      "tag": "location",
+      "patterns": ["where are you located", "address", "how to find you", "directions", "where is the cafe"],
+      "responses": ["You can find us at {address}. We have free parking in the back! 🚗"]
+    },
+    {
+      "tag": "wifi",
+      "patterns": ["do you have wifi", "wifi password", "internet", "free wifi"],
+      "responses": ["Yes! Free WiFi for all customers. Network: SunnySide-Guest, Password: coffeelover2024"]
+    },
+    {
+      "tag": "dietary",
+      "patterns": ["gluten free", "vegan", "vegetarian", "dairy free", "allergies", "nut free"],
+      "responses": ["We have plenty of options!\n🌱 Vegan: oat milk drinks, veggie wraps, fruit bowls\n🚫🌾 Gluten-free: GF pastries, salads, rice bowls\n🥜 Nut-free options available — just let us know!\n\nPlease inform our staff of any allergies when ordering."]
+    },
+    {
+      "tag": "catering",
+      "patterns": ["catering", "large orders", "office catering", "party platters", "bulk order"],
+      "responses": ["We'd love to cater your event! 🎉\nWe offer:\n• Coffee catering (serves 10+)\n• Pastry platters\n• Sandwich trays\n• Custom cake orders\n\nEmail {email} or call {phone} at least 48 hours in advance."]
+    },
+    {
+      "tag": "reservation",
+      "patterns": ["can I reserve a table", "reservation", "book a table", "party booking"],
+      "responses": ["We accept reservations for groups of 6 or more. For smaller groups, seating is first-come first-served. Call us at {phone} to reserve!"]
+    },
+    {
+      "tag": "specials",
+      "patterns": ["daily special", "today's special", "any specials", "promotions", "deals"],
+      "responses": ["Today's specials:\n🌟 Buy any coffee, get a pastry for half off!\n🌟 Happy Hour 3-5pm: 20% off all cold drinks\n\nFollow us on Instagram @sunnysidecafe for weekly deals!"]
+    }
+  ],
+  "faq": [
+    {"question": "Do you have outdoor seating?", "answer": "Yes! We have a lovely patio with 8 tables, open weather permitting."},
+    {"question": "Are dogs allowed?", "answer": "Dogs are welcome on our outdoor patio! We even have doggy treats. 🐕"},
+    {"question": "Do you accept credit cards?", "answer": "Yes, we accept all major credit cards, Apple Pay, and Google Pay. Cash is also welcome!"},
+    {"question": "Can I study or work at your café?", "answer": "Absolutely! We have free WiFi, plenty of outlets, and a quiet corner perfect for working. We just ask that you make a purchase every couple of hours."},
+    {"question": "Do you have a loyalty program?", "answer": "Yes! Ask about our punch card — buy 9 drinks, get the 10th free!"}
+  ]
+}

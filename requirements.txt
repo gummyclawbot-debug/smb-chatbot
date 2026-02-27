@@ -1,0 +1,9 @@
+flask==3.1.0
+flask-cors==5.0.1
+flask-login==0.6.3
+python-dotenv==1.1.0
+spacy==3.8.4
+rapidfuzz==3.12.2
+apscheduler==3.11.0
+requests==2.32.3
+gunicorn==23.0.0
